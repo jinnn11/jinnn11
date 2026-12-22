@@ -1,7 +1,7 @@
 <h2 align="center">Nathan Sankaran</h2>
 
 <p align="center">
-MS Data Science @ University at Buffalo · graduating December 2026<br>
+Data scientist and ML engineer · MS in Data Science, University at Buffalo (December 2026)<br>
 I build ML systems and check whether their results actually hold up.<br>
 Open to data science, ML engineering and AI engineering roles.
 </p>
@@ -14,56 +14,59 @@ Open to data science, ML engineering and AI engineering roles.
 
 ---
 
-## Featured Projects
+Most of my projects end with the same question: does the result still hold up under a fair test, in a later year, or after a closer look at the data?
 
-### [SEC Earnings Extraction: LLM Benchmark, Fine-Tuning and Serving](https://github.com/jinnn11/sec-earnings-bench)
+## Selected projects
 
-Links about 4,700 SEC earnings releases to the XBRL figures in each company's matching 10-Q/10-K, with an auto-grader that scores LLM-extracted revenue, net income and EPS and classifies every error. Across 9 LLMs, a figure-plus-unit reply format cut open-model errors 65%. A LoRA fine-tune of Qwen3-8B raised accuracy on 37 unseen companies from 89.1% to 99.2% (+10.1 points, 95% CI +5.1 to +15.6); served in FP8 with vLLM on one H100, it reads 6,143 releases an hour at $0.56 per 1,000.
+### [Who actually sees the ad?](https://github.com/jinnn11/criteo-exposure-uplift)
 
-`Python` `PyTorch` `PEFT (LoRA)` `vLLM` `AWQ` `pandas`
+Ad-targeting models are meant to find the people an ad will persuade. On Criteo's 14-million-user ad experiment, I found they mostly find the people who will actually be shown an ad: a simple model that predicts only that gets about 84% of the best model's gain. I also showed that a common "correction" to the ad's measured lift may be removing real effect. [Live demo](https://jinnn11.github.io/criteo-exposure-uplift/)
 
----
+`Python` `LightGBM` `Causal inference` `A/B testing`
 
-### [US Electricity Demand Forecast Audit](https://github.com/jinnn11/grid-forecast-audit)
+### [Honest price ranges for a home-value model](https://github.com/jinnn11/cook-county-avm-conformal)
 
-Pre-registered audit of 10 years of day-ahead electricity demand forecasts for 50+ US grid operators (6.1M hourly records from EIA-930). Found three errors in EIA's public data, verified against the operators' own records, that made forecast accuracy appear to decline. Once they are corrected, the 10-year trend is flat, and California's 2025 forecast error falls from 8.3% to 2.4%.
+I built a home-value model on about 397,000 Cook County sales and tested whether its 90% price ranges held up on the following year's sales. On average they did. For the cheapest tenth of homes, though, the sale price landed inside the range only 61% of the time, against 97% for the priciest. [Live demo](https://jinnn11.github.io/cook-county-avm-conformal/)
 
-`Python` `pandas` `Time Series` `Statistical Testing` `Data Quality`
+`Python` `LightGBM` `Conformal prediction` `Model validation`
 
----
+### [Can LLMs read an earnings release without mistakes?](https://github.com/jinnn11/sec-earnings-bench)
 
-### [Compositional Grounding Probes](https://github.com/jinnn11/compositional-grounding-probes)
+A benchmark that grades nine LLMs on pulling revenue, net income and EPS out of earnings releases, checked against what each company filed with the SEC. Open models mostly slipped on units, and a simple change to the reply format cut their errors by 65%. A small open model I fine-tuned went from 89% to 99% correct on companies it had never seen.
 
-Diagnostic benchmark for testing whether open-vocabulary segmentation models understand compositional prompts such as negation, spatial relations, attribute binding, and fine-grained categories. Built with Grounding DINO and SAM, with 914 human-verified probes across 608 images. Analysis revealed severe grounding failures, including 20.7% negation accuracy and 0/51 spatial pair consistency.
+`Python` `PyTorch` `LoRA fine-tuning` `vLLM` `LLM evaluation`
 
-`Python` `PyTorch` `Grounding DINO` `SAM` `Computer Vision` `Vision-Language Models`
+### [An LLM agent for SEC earnings releases](https://github.com/jinnn11/sec-filings-agent)
 
----
+An agent that answers questions like "how much did net income change between two quarters?" by searching, reading and calculating across 4,711 earnings releases. It got 99% of 1,000 test questions right, against 58% for the usual one-search approach (RAG) with the same model. [Live demo](https://jinnn11.github.io/sec-filings-agent/)
 
-### [Drift-Aware Retraining: Experiment and MLOps Pipeline](https://github.com/jinnn11/drift-aware-mlops-pipeline)
+`Python` `LLM agents` `Tool calling` `Hybrid search`
 
-Should a model be retrained when its data drifts, or on a schedule? On 36 months of Lending Club loans ($4.2B of applications) with outcomes arriving 1–6 months late, retraining declined $8–14M more in loans that later defaulted than a frozen model, for a lender that turns down its riskiest 10% of loan dollars. Quarterly retraining matched monthly's gain within 2% with 69% fewer retrains, while drift triggers needed about 60% more retrains than quarterly for the same result. In an injected-drift benchmark, input-only drift tests missed concept drift that a label-based calibration test caught every time (89–97% alarm precision). The rules run in an MLOps pipeline I built: FastAPI with every prediction logged to PostgreSQL, Evidently drift checks on the logged predictions, Airflow retraining tracked in MLflow, a held-out promotion gate and one-step rollback.
+### [Two-stage video recommender](https://github.com/jinnn11/kuairec-two-stage)
 
-`Python` `XGBoost` `SciPy` `FastAPI` `PostgreSQL` `Evidently` `Airflow` `MLflow` `Docker`
+A recommender built on KuaiRec, a rare dataset in which 1,411 users watched nearly every one of 3,327 videos, so you can check how recommenders are usually tested. The usual test on logged data picked the wrong model and overstated the ranking model's gain more than 13-fold.
 
----
+`Python` `PyTorch` `LightGBM` `FastAPI` `Recommender systems`
 
-### [CT Scan Tamper Classification](https://github.com/jinnn11/ct-tamper-classification)
+### [When should a model be retrained?](https://github.com/jinnn11/drift-aware-mlops-pipeline)
 
-Two-person team project: PyTorch models that classify 3D lung CT patches as authentic or GAN-tampered (tumors injected or removed), on a public 100-scan dataset. A 3D-to-2D compressor feeding ResNet-18 ranked first of five designs on scans held out of training.
+I replayed 36 months of Lending Club loans, with outcomes arriving one to six months late. Retraining every quarter kept about as much value as retraining every month, with a third of the retrains, while drift alarms fired almost every month and added nothing. The repo also has the serving and retraining pipeline I built.
 
-`Python` `PyTorch` `Computer Vision` `Medical Imaging`
+`Python` `XGBoost` `FastAPI` `Airflow` `MLflow` `Evidently` `Docker`
 
----
+### [Are US electricity demand forecasts getting worse?](https://github.com/jinnn11/grid-forecast-audit)
 
-### [Molecular Similarity Prediction](https://github.com/jinnn11/molecular-similarity-prediction)
+A ten-year audit of EIA-930, the standard public source of hourly US grid data. Most of the apparent decline in forecast accuracy came from three errors in the data, which I confirmed against the grid operators' own records. Corrected, the trend is flat.
 
-Contrastive pretraining of 2D-image, 3D-conformer and fingerprint encoders on 291,742 drug-like molecules (GEOM-Drugs), tested on 200 rated molecule pairs. The averaged embedding similarity reaches a Pearson correlation of 0.90 with no training on the ratings, and the three views turn out largely redundant.
+`Python` `pandas` `Time series` `Data quality`
 
-`Python` `PyTorch` `RDKit` `Contrastive Learning`
+### [Do segmentation models understand "not" and "left of"?](https://github.com/jinnn11/compositional-grounding-probes)
 
----
+A two-person course project: we built 914 hand-checked test cases for open-vocabulary segmentation models. When a look-alike object was in the picture, Grounding DINO + SAM got negation right only 21% of the time, and in 152 of its 273 misses it picked the very object the prompt ruled out.
 
-### Technical Interests
+`Python` `PyTorch` `Computer vision` `Vision-language models`
 
-LLM Evaluation · Time Series & Forecasting · MLOps · Computer Vision · Vision-Language Models
+## Earlier work
+
+- [CT scan tamper detection](https://github.com/jinnn11/ct-tamper-classification): a two-person project classifying 3D lung CT patches as real or GAN-tampered.
+- [Molecular similarity](https://github.com/jinnn11/molecular-similarity-prediction): molecule embeddings learned from about 292,000 drug-like molecules, compared with similarity ratings on 200 molecule pairs.
