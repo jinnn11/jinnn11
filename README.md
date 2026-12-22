@@ -20,7 +20,7 @@ Most of my projects end with the same question: does the result still hold up un
 
 ### [Who actually sees the ad?](https://github.com/jinnn11/criteo-exposure-uplift)
 
-Ad-targeting models are meant to find the people an ad will persuade. On Criteo's 14-million-user ad experiment, I found they mostly find the people who will actually be shown an ad: a simple model that predicts only that gets about 84% of the best model's gain. I also showed that a common "correction" to the ad's measured lift may be removing real effect. [Live demo](https://jinnn11.github.io/criteo-exposure-uplift/)
+Ad-targeting models are meant to find the people an ad will persuade. On Criteo's 14-million-user ad experiment, I found the best one mostly finds the people who will actually be shown an ad: a simple model that predicts only that gets about 84% of its gain. I also showed that a common "correction" to the ad's measured lift may be removing real effect. [Live demo](https://jinnn11.github.io/criteo-exposure-uplift/)
 
 `Python` `LightGBM` `Causal inference` `A/B testing`
 
