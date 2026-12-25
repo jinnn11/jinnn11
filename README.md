@@ -26,7 +26,7 @@ Ad-targeting models are meant to find the people an ad will persuade. On Criteo'
 
 ### [Honest price ranges for a home-value model](https://github.com/jinnn11/cook-county-avm-conformal)
 
-I built a home-value model on about 397,000 Cook County sales and tested whether its 90% price ranges held up on the following year's sales. On average they did. For the cheapest tenth of homes, though, the sale price landed inside the range only 61% of the time, against 97% for the priciest. [Live demo](https://jinnn11.github.io/cook-county-avm-conformal/)
+I built a home-value model on about 373,000 Cook County sales and tested whether its 90% price ranges held up on the following year's sales. On average they did. For the cheapest tenth of homes, though, the sale price landed inside the range only 61% of the time, against 97% for the priciest. [Live demo](https://jinnn11.github.io/cook-county-avm-conformal/)
 
 `Python` `LightGBM` `Conformal prediction` `Model validation`
 
